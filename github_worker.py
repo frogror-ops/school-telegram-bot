@@ -116,7 +116,9 @@ async def main() -> None:
     ])
     await app.announce_version()
     await process_telegram_updates()
-    await app.hourly_check()
+    hourly_ok = await app.hourly_check()
+    if not hourly_ok:
+        raise RuntimeError("Проверка электронного дневника не прошла; см. ошибки выше.")
     await run_daily_jobs()
     await app.bot.session.close()
 
