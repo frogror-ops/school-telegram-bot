@@ -58,9 +58,11 @@ jobs:
           cache: pip
           cache-dependency-path: requirements.txt
 
-      - name: Install Chrome
+      - name: Install Chrome and matching ChromeDriver
         uses: browser-actions/setup-chrome@v1
         id: chrome
+        with:
+          install-chromedriver: true
 
       - name: Install Python dependencies
         run: python -m pip install --upgrade pip && pip install -r requirements.txt
@@ -75,6 +77,7 @@ jobs:
           ACCOUNT_ROLE: Обучающийся
           HEADLESS: "1"
           CHROME_BINARY: ${{ steps.chrome.outputs.chrome-path }}
+          CHROMEDRIVER_PATH: ${{ steps.chrome.outputs.chromedriver-path }}
           TZ: Europe/Minsk
           DAILY_TIME: "14:50"
           MORNING_TIME: "07:30"
