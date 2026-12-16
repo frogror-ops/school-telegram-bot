@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+state.json
+schedule_state.json
+data/
+debug.txt
+debug.html
+debug.png
+
+.pytest_cache/
+.venv/
