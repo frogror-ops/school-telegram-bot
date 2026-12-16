@@ -330,7 +330,7 @@ async def hourly_check():
         data = await fetch_days(days)
     except Exception:
         log.exception("hourly fetch failed; состояние оставлено без изменений")
-        return
+        return False
 
     missing = [d for d in days if d not in data]
     if missing:
@@ -338,7 +338,7 @@ async def hourly_check():
             "Дневник вернул неполные данные (%s); состояние не обновляю",
             ", ".join(d.isoformat() for d in missing),
         )
-        return
+        return False
 
     old = load_state()
     first_run = old is None
@@ -392,6 +392,7 @@ async def hourly_check():
     temp = SCHEDULE_FILE.with_suffix(SCHEDULE_FILE.suffix + ".tmp")
     temp.write_text(json.dumps(new_sched, ensure_ascii=False, indent=1), encoding="utf-8")
     temp.replace(SCHEDULE_FILE)
+    return True
 
 
 async def announce_version():
